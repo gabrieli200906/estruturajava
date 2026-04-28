@@ -1,0 +1,129 @@
+import java.util.Scanner;
+import javax.xml.validation.SchemaFactoryConfigurationError;
+
+public class SistemaAtm {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        int option;
+
+        double saldo = 1000;
+
+        do {
+
+            System.out.println("\n==============SISTEMA ATM===============");
+            System.out.println("1 - ver saldo");
+            System.out.println("2 - depositar");
+            System.out.println("3 - sacar");
+            System.out.println("4 - transfirir");
+            System.out.println("5 - sair");
+            System.out.println("Escolha: ");
+
+            option = scanner.nextInt();
+
+            switch (option) {
+                case 1:
+                    System.out.println("saldo atual: R$ " + saldo);
+                    VoltarMenu(scanner);
+                    break;
+                case 2:
+
+                    Int optiondeposito;
+
+                    do {
+                        System.out.println("\n==============DEPOSITO===============");
+                        System.out.println("1 - depositar dinheiro");
+                        System.out.println("2 - voltar");
+                        System.out.println("3 - escolha uma opcao");
+
+                        optiondeposito = scanner.nextInt();
+
+                        switch (optiondeposito) {
+
+                            case 1:
+                                System.out.println("digite o valor do deposito");
+                                double deposito = Scanner.nextDouble();
+
+                                if (deposito > 0) {
+
+                                    saldo += deposito;
+
+                                    System.out.println("deposito realizado");
+
+                                } else {
+                                    System.out.println("valor invalido");
+                                }
+                                break;
+
+                            case 2:
+                                System.out.println("voltando ao menu...");
+                                break;
+
+                            default:
+
+                                System.out.println("opcao invalida");
+
+                        }
+                        while (optiondeposito != 2);
+
+                    } while (true);
+
+                case 3:
+
+                    int optionsaque;
+
+                    do {
+                        System.out.println("\n==============saque===============");
+                        System.out.println("1 - sacar dinheiro");
+                        System.out.println("2 - voltar");
+                        System.out.println("3 - escolha uma opcao");
+
+                        optionsaque = scanner.nextInt();
+
+                        switch (optionsaque){
+
+                            case 1:
+                                System.out.println("digite o valor do saque");
+                                double saque = scanner.nextDouble();
+                                 
+
+                                break;
+                            default:                                           
+
+
+                        }
+
+                    } while (true);
+
+                    System.out.println("valor do saque: ");
+                    double saque = scanner.nextDouble();
+
+                    if (saque <= saldo) {
+                        saldo -= saque;
+                        System.out.println("saque realizado");
+
+                    } else {
+                        System.out.println("saldo insuficiente");
+                    }
+                    break;
+                case 4:
+                    System.out.println("saindo");
+                    break;
+
+                default:
+                    System.out.println("opcao invalida");
+
+            }
+
+        } while (option != 4);
+
+        scanner.close();
+
+    }
+
+    public static void VoltarMenu(Scanner scanner) {
+
+    }
+}
